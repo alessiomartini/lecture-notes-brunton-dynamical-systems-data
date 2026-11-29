@@ -39,3 +39,5 @@ python -m yt_dlp --skip-download --write-auto-subs --sub-langs en-orig --sub-for
   -o "materials/transcripts/raw/%(playlist_index)03d-%(id)s.%(ext)s" "<playlist url>"
 python tools/transcripts.py
 ```
+
+Needs the private repo `alessiomartini/yt-transcripts` cloned next to this one (shared transcript core).

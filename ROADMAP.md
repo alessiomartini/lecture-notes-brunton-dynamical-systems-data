@@ -31,6 +31,7 @@
 - Bash heredocs collapse `\\` to `\`: LaTeX edits go through the Edit/Write tools.
 
 ## Log
+- 2026-11-29: tools/transcripts.py imports the shared core from the private repo yt-transcripts (clone it next to this repo); regenerated outputs byte-identical.
 - 2026-11-21: 🤖 Docs cleanup: ROADMAP translated to English, annotations item ticked, IT/EN duplicate items merged, README page size fixed to 31.5x18 cm (matches preamble.tex), CLAUDE.md condensed.
 - 2026-11-05: tight margins and 12pt: geometry 31.5x18 cm with 0.9 left, 0.4+header top, 1.5 bottom, columns 18.8 + 10 cm, page number in the one-line header (no footer). Rebuilt; content that ran below the page edge fixed (history boxes moved or `\Needspace`, `\clearpage`, `\allowdisplaybreaks`).
 - 2026-11-05: layout 16:9 (32x18 cm, PC screen), VS Code setup archived in `lecture-notes/archive/vscode/`, single build `python build.py`. Annotations read with `pdf-annotations.py` before the rebuild: none open in the current PDFs (the 4 of 2026-10-29 on Dynamical Systems were already answered on 2026-11-02). Checked the full build: no content running off the page; four tall history boxes (right column) fixed with `\Needspace`/page break.
