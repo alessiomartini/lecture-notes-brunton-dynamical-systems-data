@@ -2,7 +2,7 @@
 
 @~/.claude/templates/lecture-notes/RULES.md
 If RULES.md is missing (cloud session), the rules below still apply; don't recreate it.
-The setup is copied from `../lecture-notes-economics-of-money-and-banking-Perry-Mehrling` (same
+The setup is copied from `../lecture-notes-mehrling-money-and-banking` (same
 preamble machinery, `build.py`, `tools/transcripts.py`): when in doubt, do as that repo does.
 
 ## Sources and how to use them
