@@ -4,7 +4,7 @@ Personal LaTeX study notes of Steve Brunton's YouTube playlist
 [Dynamical Systems (with Machine Learning)](https://www.youtube.com/playlist?list=PLMrJAkhIeNNR6DzT17-MM1GHLkuYVjhyt)
 (24 videos, one by Nathan Kutz), companion to Brunton & Kutz, *Data-Driven Science and Engineering*
 (Ch. 7; free chapters at http://databookuw.com). Same layout and conventions as the Mehrling and
-MIT 18.642 notes: wide screen page, right column for notes/answers/history, `\ts` links to the video
+MIT 18.642 notes: A4, one column, course notes and history as PDF comments, `\ts` links to the video
 at the second where each point is said. The Matlab demos are rewritten in Python.
 
 ## Layout
@@ -30,7 +30,7 @@ lecture-notes/               main.tex, preamble.tex, chapters/, build.py (full b
 cd lecture-notes
 python build.py                   # whole book -> build/main.pdf and build/book.pdf
 ```
-Page layout: 16:9, 31.5x18 cm (screen of the PC, PDF viewer in reading mode).
+Page layout: A4, one column.
 
 ## Refresh the materials
 ```

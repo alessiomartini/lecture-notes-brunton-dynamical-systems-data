@@ -9,6 +9,7 @@
 - [x] Read my `\note{}` annotations: there are no unread `\note{` in the chapters (only the explanation in `ch00-requests.tex`) and the Log of 2026-11-05 says the annotations were read and answered.
 
 ## Ideas
+- [ ] HTML version of the notes with collapsible examples/proofs (not possible in a PDF)
 
 - [ ] Figures from the Python demos (Lorenz attractor, logistic bifurcation diagram, DMD modes of the
   cylinder wake): generate with matplotlib into `lecture-notes/figures/` or redo in pgfplots.
@@ -31,6 +32,7 @@
 - Bash heredocs collapse `\\` to `\`: LaTeX edits go through the Edit/Write tools.
 
 ## Log
+- 2026-12-22: layout back to A4, one column: no right column, examples/proofs inline, course notes (grey) and history (brown) as real PDF comments (margin icon, text in popup); scroll build dropped; abstract says how the notes were made.
 - 2026-11-29: tools/transcripts.py imports the shared core from the private repo yt-transcripts (clone it next to this repo); regenerated outputs byte-identical.
 - 2026-11-21: 🤖 Docs cleanup: ROADMAP translated to English, annotations item ticked, IT/EN duplicate items merged, README page size fixed to 31.5x18 cm (matches preamble.tex), CLAUDE.md condensed.
 - 2026-11-05: tight margins and 12pt: geometry 31.5x18 cm with 0.9 left, 0.4+header top, 1.5 bottom, columns 18.8 + 10 cm, page number in the one-line header (no footer). Rebuilt; content that ran below the page edge fixed (history boxes moved or `\Needspace`, `\clearpage`, `\allowdisplaybreaks`).

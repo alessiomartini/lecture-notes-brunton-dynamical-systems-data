@@ -21,8 +21,8 @@ preamble machinery, `build.py`, `tools/transcripts.py`): when in doubt, do as th
 ## LaTeX conventions (preamble.tex)
 - Long exercises go verbatim to `appendices/appA-exam.tex` ("Pseudo-exam and second reading"), with a short core in the text; passages taken out of the text go to a `\section*{Set aside}` at the chapter end.
 - Boxes: `intuition`, `application` (orange), `casestudy`, `reading` (book sections), `keyformulas`,
-  `secondary`, `history`, `aside`, `coursenote`, `example` (right column), `code` (Python listing,
-  text column only).
+  `secondary`, `history`, `aside`, `coursenote`, `example`, `code` (Python listing,
+  in the text).
 - Python code: rewrite the Matlab demos with numpy/scipy/matplotlib; run every listing in the
   scratchpad before putting it in the notes.
 - Use `nfigure` (non-floating) instead of `figure`. `\vb x` = bold vector.
@@ -31,6 +31,6 @@ preamble machinery, `build.py`, `tools/transcripts.py`): when in doubt, do as th
   Edit/Write tools.
 
 ## Build and check
-- `cd lecture-notes && python build.py` recompiles the changed chapters and refreshes `build/book.pdf` (continuous-scroll book; chapter PDFs in `lecture-notes/build/scroll/`, links between chapters are not kept). `python build.py ch05` forces one chapter, `all` = full latexmk build, `pages` = paged `build/book-pages.pdf` (use it to check Overfull boxes).
-- Page is 31.5x18 cm: keep figures/tables under ~15 cm and right-column boxes on the page.
+- `cd lecture-notes && python build.py` = full latexmk build -> `build/main.pdf`, copied to `build/book.pdf` (A4).
+- Layout (since 2026-12-22): A4, one column, everything in the text; `coursenote` and `history` become PDF comments (plain text in a popup: keep them short, no essential formulas).
 - Then grep `build/main.log` for `\.tex:[0-9]+:`, `undefined`, `Overfull`, and look at the rendered pages (Read tool on `build/main.pdf`).
