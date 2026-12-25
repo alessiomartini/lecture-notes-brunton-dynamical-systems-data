@@ -131,8 +131,8 @@ $\approx4.5$; the exact ratio depends on the initial condition.
 
 \begin{intuition}[Why the extra term helps]
 The linearized controller sees only $\dot x_2=\lambda x_2+u$ and fights the term $-\lambda x_1^2$ as an unknown
-disturbance. The Koopman controller ``knows'' that $x_2$ is pulled towards $x_1^2$: with $c_3<0$ the feedback
-$-c_3x_1^2$ cancels part of $-\lambda x_1^2$, so it cooperates with the slow manifold instead of fighting it
+disturbance. The Koopman controller ``knows'' this term: with $c_3<0$ the feedback
+$-c_3x_1^2$ counteracts $-\lambda x_1^2$ (here it slightly over-compensates, $1.496$ against $1$), so the term is no longer an unknown disturbance
 (\cref{sec:ko-control}).
 \end{intuition}
 
@@ -146,7 +146,7 @@ stabilize?
 \section{When finite closure is impossible}\label{sec:kc-limits}
 
 \begin{proposition}[Topological obstruction]\label{prop:kc-topology}
-If $\dot{\vb x}=\vb f(\vb x)$ has more than one isolated fixed point, or a periodic orbit, or a more complicated
+If $\dot{\vb x}=\vb f(\vb x)$ has more than one isolated fixed point, or an isolated periodic orbit (a limit cycle), or a more complicated
 attractor (e.g.\ Lorenz), it admits no finite-dimensional linear system $\dot{\vb y}=K\vb y$, $\vb y=\vb g(\vb x)$,
 with $\vb x$ among the components of $\vb y$ \ts{7}{1}{22:55}\ts{7}{1}{23:15}.
 \end{proposition}

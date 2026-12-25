@@ -113,7 +113,7 @@ of $A$ with $\lambda\ne0$ lies in the range of $X'V_r$, so this gives all nonzer
 The small eigenvector $\vb w$ lives in POD-coefficient space; \eqref{eq:dmd-Phi} lifts it back to the
 full space by taking a linear combination of the \emph{shifted} snapshots, columns of $X'$
 \ts{4}{4}{6:38}. Schmid's projected modes $U_r\vb w$ are the projection of $\boldsymbol\phi$ onto the POD
-subspace; the two coincide when the columns of $X'$ lie in the span of $X$.
+subspace; the two coincide, up to the factor $\lambda$, when the columns of $X'$ lie in the span of $U_r$.
 \end{intuition}
 
 \paragraph{Truncation.} With $r=m-1$ (exact SVD) one gets $m-1$ eigenvalues and modes. If the first,
@@ -154,8 +154,8 @@ Unlike a Fourier transform, the frequencies are not fixed by the record length a
 
 \begin{exercise}[DMD of a linear system]
 Generate data from $\vb x_{k+1}=A\vb x_k$ with a random $A\in\R^{50\times50}$ of rank 4 (scaled so that its
-eigenvalues have modulus $\le1$). Show numerically that DMD with $r=4$ recovers the nonzero eigenvalues of
-$A$ exactly. What happens with $r=6$? With noise?
+eigenvalues have modulus $\le1$), starting from $\vb x_1$ in the range of $A$ (e.g.\ $\vb x_1=A\vb x_0$). Show numerically that DMD with $r=4$ recovers the nonzero eigenvalues of
+$A$ exactly. What happens with a generic $\vb x_1$? With $r=6$? With noise?
 \end{exercise}
 
 \begin{exercise}[Pseudo-inverse]
@@ -225,7 +225,7 @@ forward--backward DMD, total-least-squares DMD, optimized DMD.
 \begin{exercise}[Mean subtraction]
 Run DMD on the toy data plus a constant background. Show that the mean appears as a mode with
 $\lambda=1$. What happens to DMD if the mean is subtracted first? (Hint: Chen, Tu, Rowley 2012 show that
-mean-subtracted DMD reduces to a temporal DFT.)
+mean-subtracted DMD reduces to a temporal DFT, for linearly independent snapshots and no truncation.)
 \end{exercise}
 
 % ------------------------------------------------------------------
@@ -254,9 +254,9 @@ Here the DMD modes look much like the POD modes because the cylinder wake is a `
 A real travelling or rotating pattern $\operatorname{Re}(\boldsymbol\phi e^{i\omega t})=
 \boldsymbol\phi_R\cos\omega t-\boldsymbol\phi_I\sin\omega t$ needs two real spatial fields, hence two
 singular values of similar size and a conjugate pair $\lambda,\bar\lambda$. On the periodic attractor the
-time coefficients of different harmonics are orthogonal over a period, so the SVD, which produces
-orthogonal time series, cannot mix different frequencies, and the POD modes coincide (pairwise) with the
-DMD modes. When the dynamics is non-normal or transient this fails, and DMD and POD differ.
+time coefficients of different harmonics are orthogonal over a period. If the spatial patterns of different
+harmonics are also (nearly) orthogonal, with distinct singular values, as in the wake, the SVD does not mix
+frequencies, and the POD modes coincide (pairwise) with the DMD modes. When the patterns overlap, as in the toy data, or when the dynamics is non-normal or transient this fails, and DMD and POD differ.
 \end{secondary}
 
 \begin{exercise}[One real oscillation needs two modes]

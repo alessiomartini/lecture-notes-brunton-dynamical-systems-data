@@ -32,6 +32,7 @@
 - Bash heredocs collapse `\\` to `\`: LaTeX edits go through the Edit/Write tools.
 
 ## Log
+- 2026-12-25: content review of all 8 chapters; every finding checked before correcting. Proposition on the structure of the HAVOK matrix rewritten (the old one was wrong) and checked numerically.
 - 2026-12-22: layout back to A4, one column: no right column, examples/proofs inline, course notes (grey) and history (brown) as real PDF comments (margin icon, text in popup); scroll build dropped; abstract says how the notes were made.
 - 2026-11-29: tools/transcripts.py imports the shared core from the private repo yt-transcripts (clone it next to this repo); regenerated outputs byte-identical.
 - 2026-11-21: 🤖 Docs cleanup: ROADMAP translated to English, annotations item ticked, IT/EN duplicate items merged, README page size fixed to 31.5x18 cm (matches preamble.tex), CLAUDE.md condensed.
