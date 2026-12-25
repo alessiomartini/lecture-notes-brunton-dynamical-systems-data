@@ -208,17 +208,21 @@ sparse linear one, which suggested the connection to Koopman \ts{8}{1}{40:20}\ts
 reproduces it: the super-diagonal of $A$ is $-5.18$, $-9.88$, $-13.63$, $-18.76$, $+23.25$, $-28.62$, $-33.47$, $-38.88$: multiples
 of 5 (approximately) with a sign flip after the fourth.
 
-\begin{proposition}[Antisymmetric tridiagonal structure from Legendre polynomials]\label{prop:hv-legendre}
-If the delay window is short and the modes $u_k$ are (discretized, normalized) Legendre polynomials $P_{k-1}$ on the window, then
-the derivative operator in this basis is approximately tridiagonal and antisymmetric, with entries growing linearly with $k$.
+\begin{proposition}[Antisymmetric tridiagonal structure]\label{prop:hv-legendre}
+If the delay window is short and the record is long, the matrix $A$ of $\dot{\vb v}=A\vb v$ in the eigen time-delay coordinates is
+approximately antisymmetric and tridiagonal.
 \end{proposition}
 \begin{proof}[Sketch]
-Write $x(t+s)=\sum_kv_k(t)u_k(s)$ for $s$ in the window; then $\dot v_k=\langle u_k,\partial_s x\rangle$, so $A$ is the matrix of
-$\partial_s$ in the Legendre basis, truncated. The recurrence $(2n+1)P_n=P_{n+1}'-P_{n-1}'$ makes $\langle P_m,P_n'\rangle$ vanish
-unless $m<n$ with $m+n$ odd; a sliding window (data moving through it) symmetrizes this into the antisymmetric part, and the
-coefficients scale like $n/\text{window length}$, with nearest neighbours dominating. A precise derivation is in the
-literature on HAVOK and on the ``Legendre memory'' of delay embeddings.
+\emph{Antisymmetric.} The $v_k$ are orthonormal in time, so $A_{kj}=\langle\dot v_k,v_j\rangle$, and integration by parts gives
+$\langle\dot v_k,v_j\rangle=-\langle v_k,\dot v_j\rangle$ up to a boundary term, negligible for a long record.
+\emph{Tridiagonal.} On a short window $x(t+s)=\sum_nx^{(n)}(t)s^n/n!$ with rapidly decreasing terms, so to leading order $v_1,v_2,v_3,\dots$ are
+the Gram--Schmidt orthogonalization of $x,\dot x,\ddot x,\dots$. Then $\dot v_k$ lies in the span of $v_1,\dots,v_{k+1}$, i.e.\ $A_{kj}=0$ for
+$j>k+1$, and by antisymmetry also for $j<k-1$. This is the structure of the Frenet--Serret equations of a curve.
 \end{proof}
+\noindent The same expansion shows that the modes $u_k(s)$ are close to the (discretized, normalized) Legendre polynomials $P_{k-1}$ on the window.
+The matrix of $\partial_s$ in the Legendre basis is \emph{not} $A$, though: it is strictly upper triangular and not tridiagonal. From
+$x(t+s)=\sum_k\sigma_kv_k(t)u_k(s)$ one gets $A_{kj}=(\sigma_j/\sigma_k)\langle u_k,\partial_su_j\rangle$: the ratios of singular values suppress
+the entries far above the diagonal and amplify the small ones just below it. The nearly linear growth of the entries with $k$ is an observation, not a consequence of this argument.
 
 \paragraph{Polynomial modes.} The eigen time series that matter, the columns of $U$, are polynomials for almost all examples:
 constant, linear, parabola, cubic, \dots\ \ts{8}{1}{42:25}\ts{8}{1}{42:45}. Convolving a short sliding window of data with this
@@ -241,7 +245,7 @@ reversals, outbreaks \ts{8}{1}{46:10}\ts{8}{1}{46:31}.
 
 \begin{exercise}[Legendre basis]
 Plot the first six columns of $U$ against $s\in[0,q\,dt]$ and compare them with the Legendre polynomials $P_0,\dots,P_5$ mapped to the
-window. Compute $\langle u_m,\partial_su_n\rangle$ numerically and compare with $A$.
+window. Compute $(\sigma_n/\sigma_m)\langle u_m,\partial_su_n\rangle$ numerically and compare with $A_{mn}$. What happens without the factor $\sigma_n/\sigma_m$?
 \end{exercise}
 
 \begin{exercise}[Integer model]

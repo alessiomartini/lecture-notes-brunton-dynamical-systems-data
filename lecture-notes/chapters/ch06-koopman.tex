@@ -124,7 +124,7 @@ The system of \cref{ex:fu-saddle} (the book's Sec.~7.4 example) \ts{6}{1}{13:02}
 \begin{equation}\label{eq:ko-slow}
   \dot x_1=\mu x_1,\qquad \dot x_2=\lambda(x_2-x_1^2).
 \end{equation}
-If $\lambda$ is much more negative than $\mu$, $x_2$ quickly relaxes to $x_1^2$: trajectories stick to the
+If both are negative (unlike in \cref{ex:fu-saddle}) and $\lambda$ is much more negative than $\mu$, $x_2$ quickly relaxes to $x_1^2$: trajectories stick to the
 slow manifold $x_2=x_1^2$ and slide to the origin \ts{6}{1}{13:23}\ts{6}{1}{13:43}. Add the nonlinear
 measurement $y_3=x_1^2$ to $y_1=x_1$, $y_2=x_2$ \ts{6}{1}{13:43}\ts{6}{1}{14:04}:
 \[
@@ -235,7 +235,7 @@ Matlab'') works for strongly nonlinear systems; finding the coordinates is an up
 downstream is easy \ts{6}{3}{0:42}\ts{6}{3}{1:03}. For \eqref{eq:ko-slow} with a control $u$ on $x_2$, the lifted
 system is $\dot{\vb y}=K\vb y+Bu$; LQR on it returns three gains, and the gain on $y_3=x_1^2$ is a
 \emph{nonlinear} feedback in the original variables. It is about three times cheaper (in the LQR cost) than
-LQR on the linearization at the origin, because it exploits the slow manifold instead of fighting it
+LQR on the linearization at the origin, because it takes the nonlinear term into account instead of fighting it as a disturbance (in class: it exploits the slow manifold, which is attracting only for $\lambda<0$)
 \ts{6}{3}{2:06}\ts{6}{3}{2:26}\ts{6}{3}{3:07}\ts{6}{3}{3:48}\ts{6}{3}{4:09}\ts{6}{3}{4:29}. Chapter~7 works this example
 out. The pipeline: data $\to$ model (DMD, SINDy) $\to$ Koopman coordinates $\to$ linear optimal control
 \ts{6}{3}{4:49}\ts{6}{3}{5:51}.
